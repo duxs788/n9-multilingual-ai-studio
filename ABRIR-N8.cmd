@@ -15,7 +15,7 @@ if errorlevel 1 goto nopython
 python -m venv .venv
 if errorlevel 1 goto fail
 :checkdeps
-".venv\Scripts\python.exe" -c "from importlib.metadata import version; version('streamlit'); version('faster-whisper')" >nul 2>&1
+".venv\Scripts\python.exe" -c "from importlib.metadata import version; version('streamlit'); version('faster-whisper'); version('numpy'); import sys; sys.exit(0 if 11 <= int(version('av').split('.')[0]) < 19 else 1)" >nul 2>&1
 if not errorlevel 1 goto run
 echo Instalando dependencias. Aguarde, isso pode demorar alguns minutos...
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt

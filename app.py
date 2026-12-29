@@ -1,3 +1,4 @@
+from audio_input import prepare_audio
 import os
 import tempfile
 from pathlib import Path
@@ -6,7 +7,7 @@ from subtitle_core import parse_srt, export, validate
 
 st.set_page_config(page_title="N8 Studio", page_icon="🎙️", layout="wide")
 st.title("N8 / Multilingual AI Studio")
-st.caption("Local-first transcription & subtitle review · v0.1")
+st.caption("Local-first transcription & subtitle review · v0.1.1")
 st.session_state.setdefault("segments", [])
 st.session_state.setdefault("generation", 0)
 
@@ -42,7 +43,7 @@ if media:
                 with tempfile.NamedTemporaryFile(delete=False,suffix=Path(media.name).suffix) as temp:
                     temp.write(media.getbuffer()); path=temp.name
                 model=model_for(size,device)
-                segments,info=model.transcribe(path,language=None if language=="auto" else language,task="translate" if mode.startswith("Translate") else "transcribe",vad_filter=True)
+                segments,info=model.transcribe(prepare_audio(path),language=None if language=="auto" else language,task="translate" if mode.startswith("Translate") else "transcribe",vad_filter=True)
                 st.session_state.segments=[{"start":round(x.start,3),"end":round(x.end,3),"text":x.text.strip()} for x in segments if x.end>x.start]
                 st.session_state.generation += 1
             st.success(f"Detected language: {info.language}. Review the generated segments.")
