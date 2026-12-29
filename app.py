@@ -4,8 +4,8 @@ from pathlib import Path
 import streamlit as st
 from subtitle_core import parse_srt, export, validate
 
-st.set_page_config(page_title="N9 Studio", page_icon="🎙️", layout="wide")
-st.title("N9 / Multilingual AI Studio")
+st.set_page_config(page_title="N8 Studio", page_icon="🎙️", layout="wide")
+st.title("N8 / Multilingual AI Studio")
 st.caption("Local-first transcription & subtitle review · v0.1")
 st.session_state.setdefault("segments", [])
 st.session_state.setdefault("generation", 0)
@@ -62,7 +62,7 @@ if st.session_state.segments:
         rows=validate(edited)
         cols=st.columns(4)
         for col,fmt,mime in zip(cols,["srt","txt","csv","json"],["application/x-subrip","text/plain","text/csv","application/json"]):
-            col.download_button(f"Export {fmt.upper()}",export(rows,fmt),f"n9-transcript.{fmt}",mime)
+            col.download_button(f"Export {fmt.upper()}",export(rows,fmt),f"n8-transcript.{fmt}",mime)
     except (ValueError,TypeError,KeyError) as error:
         st.warning(f"Fix the segment values before exporting: {error}")
 else:
