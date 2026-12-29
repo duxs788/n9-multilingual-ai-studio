@@ -1,4 +1,4 @@
-# N9 Multilingual AI Studio
+# N8 Multilingual AI Studio
 
 Local-first multilingual media transcription and subtitle review workspace.
 
@@ -13,6 +13,10 @@ Local-first multilingual media transcription and subtitle review workspace.
 - Export reviewed segments in SRT, TXT, CSV, and JSON.
 
 ## Quick start (Windows / Python 3.10–3.12)
+
+Extract the entire ZIP, then double-click `ABRIR-N8.cmd`. The launcher creates a local virtual environment, installs dependencies if needed and opens the studio in your browser. Keep its console window open while using the app. The first installation requires internet access.
+
+Manual alternative:
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
